@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>달라붙은 입자들 (Sticky Particles)</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0c10;--fg:#ece8df;--mute:#8d887d;--gel:#e8a93c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:none}
+.ui{position:fixed;left:0;right:0;pointer-events:none;padding:14px 18px;box-sizing:border-box}
+.top{top:env(safe-area-inset-top,0px)}
+.bot{bottom:env(safe-area-inset-bottom,0px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font-size:17px;margin:0 0 4px;font-weight:600;letter-spacing:.02em}
+p{margin:0;font-size:12.5px;line-height:1.6;color:var(--mute);max-width:440px}
+.stat{font-size:12.5px;color:var(--mute);line-height:1.7}
+.stat b{color:var(--fg);font-weight:600}
+button{pointer-events:auto;background:transparent;color:var(--fg);border:1px solid #5a5649;border-radius:20px;padding:7px 16px;font:inherit;font-size:12.5px;cursor:pointer}
+button:hover{border-color:var(--gel)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="ui top">
+  <h1>달라붙은 입자들 <span style="color:var(--mute);font-weight:400">Sticky Particles</span></h1>
+  <p>왼쪽의 젤 위로 손(포인터)을 움직여 끈적임을 묻히고, 흰 오브제에 닿아 옮겨 보세요. 감정은 대상에 남고, 대상끼리 닿으면 다시 번집니다.</p>
+</div>
+<div class="ui bot">
+  <div class="stat" id="stat"></div>
+  <button id="reset">초기화</button>
+</div>
+<script>
+const cv=document.getElementById('c'),X=cv.getContext('2d');
+let W,H,D,gel,objs,parts,hand={x:0,y:0,on:false,px:0,py:0},frame=0,log='';
+const EMO={'공포':'#9b7bff','혐오':'#7bd36b','연민':'#ff8fb6','분노':'#ff5a4d','불안':'#4fd6e0'};
+const EK=Object.keys(EMO);
+const TARGETS=['난민','퀴어','여성','이주민','노인','장애'];
+
+function layout(){
+  D=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;
+  cv.width=W*D;cv.height=H*D;X.setTransform(D,0,0,D,0,0);
+  const wide=W>=H*1.05;
+  gel={x:wide?W*.24:W*.5,y:wide?H*.56:H*.74,r:wide?Math.min(W*.2,H*.3):Math.min(W*.38,H*.2)};
+  objs=[];
+  for(let i=0;i<6;i++){
+    const r=(wide?Math.min(W,H)*.075:W*.09)+Math.random()*10;
+    const ox=wide?W*.5+Math.random()*W*.42:W*.12+Math.random()*W*.76;
+    const oy=wide?H*.2+Math.random()*H*.6:H*.18+Math.random()*H*.36;
+    objs.push({x:ox,y:oy,r,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,stains:[],counts:{},label:null});
+  }
+  parts=[];
+  for(let i=0;i<90;i++)parts.push(mk());
+}
+function mk(){
+  const a=Math.random()*6.283,d=Math.sqrt(Math.random())*gel.r*.82;
+  const hx=gel.x+Math.cos(a)*d,hy=gel.y+Math.sin(a)*d;
+  return{hx,hy,x:hx,y:hy,vx:0,vy:0,emo:EK[(Math.random()*EK.length)|0],tg:TARGETS[(Math.random()*TARGETS.length)|0],st:0,k:0};
+}
+function pos(e){const t=e.touches?e.touches[0]:e;return[t.clientX,t.clientY]}
+function mv(e){const[x,y]=pos(e);if(!hand.on){hand.x=x;hand.y=y}hand.px=x;hand.py=y;hand.on=true}
+cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
+cv.addEventListener('pointerleave',()=>hand.on=false);
+cv.addEventListener('pointerup',e=>{if(e.pointerType==='touch')hand.on=false});
+addEventListener('resize',layout);
+document.getElementById('reset').onclick=()=>{log='';layout()};
+
+function dom(o){let m=null,n=0,t=0;for(const k in o.counts){t+=o.counts[k];if(o.counts[k]>n){n=o.counts[k];m=k}}return[m,t]}
+function addStain(o,emo,a){
+  o.stains.push({a:a??Math.random()*6.283,d:Math.random()*o.r*.85,emo,s:2+Math.random()*2.5});
+  o.counts[emo]=(o.counts[emo]||0)+1;
+  const[m,t]=dom(o);if(t>=4&&o.label!==m){o.label=m;log=`흰 오브제가 ‘${m}’의 대상으로 굳어졌습니다.`}
+}
+
+function step(){
+  frame++;
+  if(hand.on){hand.x+=(hand.px-hand.x)*.28;hand.y+=(hand.py-hand.y)*.28}
+  const carried=parts.filter(p=>p.st===1);
+  // grab
+  if(hand.on&&Math.hypot(hand.x-gel.x,hand.y-gel.y)<gel.r+10){
+    for(const p of parts){
+      if(p.st===0&&carried.length<18&&Math.hypot(p.x-hand.x,p.y-hand.y)<48){p.st=1;p.k=carried.length;carried.push(p)}
+    }
+  }
+  // move particles
+  let i=0;
+  for(const p of parts){
+    if(p.st===1){
+      const a=i*2.4+frame*.02,rr=10+(i%4)*7;i++;
+      p.vx+=(hand.x+Math.cos(a)*rr-p.x)*.055;p.vy+=(hand.y+Math.sin(a)*rr-p.y)*.055;
+      p.vx*=.82;p.vy*=.82;
+    }else{
+      p.vx+=(p.hx-p.x)*.03;p.vy+=(p.hy-p.y)*.03;p.vx*=.85;p.vy*=.85;
+      p.vx+=Math.sin(frame*.01+p.hx)*.004;p.vy+=Math.cos(frame*.012+p.hy)*.004;
+    }
+    p.x+=p.vx;p.y+=p.vy;
+  }
+  // transfer to objects
+  if(hand.on&&frame%3===0){
+    for(const o of objs){
+      if(Math.hypot(hand.x-o.x,hand.y-o.y)<o.r+10){
+        const p=parts.find(q=>q.st===1);
+        if(p){addStain(o,p.emo,Math.atan2(p.y-o.y,p.x-o.x));p.st=0;p.x=p.hx;p.y=p.hy;p.vx=p.vy=0}
+      }
+    }
+  }
+  // objects drift, collide, spread
+  for(const o of objs){
+    o.x+=o.vx;o.y+=o.vy;
+    if(o.x<o.r||o.x>W-o.r)o.vx*=-1;
+    if(o.y<o.r+60||o.y>H-o.r-40)o.vy*=-1;
+    const gx=o.x-gel.x,gy=o.y-gel.y,gd=Math.hypot(gx,gy);
+    if(gd<gel.r+o.r){o.vx+=gx/gd*.05;o.vy+=gy/gd*.05}
+    o.vx=Math.max(-.6,Math.min(.6,o.vx));o.vy=Math.max(-.6,Math.min(.6,o.vy));
+  }
+  if(frame%50===0){
+    for(const a of objs)for(const b of objs){
+      if(a===b||!a.stains.length||b.stains.length>40)continue;
+      if(Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r+6&&Math.random()<.5){
+        addStain(b,a.stains[(Math.random()*a.stains.length)|0].emo);
+        log='오염된 오브제가 다른 오브제에 닿아 감정이 번졌습니다.';
+      }
+    }
+  }
+}
+
+function draw(){
+  X.clearRect(0,0,W,H);
+  // gel
+  X.save();
+  const g=X.createRadialGradient(gel.x-gel.r*.2,gel.y-gel.r*.25,gel.r*.1,gel.x,gel.y,gel.r*1.05);
+  g.addColorStop(0,'rgba(255,214,130,.38)');g.addColorStop(.7,'rgba(232,169,60,.2)');g.addColorStop(1,'rgba(232,169,60,.05)');
+  X.fillStyle=g;X.shadowColor='rgba(232,169,60,.5)';X.shadowBlur=40;
+  X.beginPath();
+  for(let a=0;a<=6.3;a+=.1){
+    const rr=gel.r*(1+.035*Math.sin(a*3+frame*.015)+.02*Math.sin(a*5-frame*.02));
+    X[a?'lineTo':'moveTo'](gel.x+Math.cos(a)*rr,gel.y+Math.sin(a)*rr);
+  }
+  X.fill();X.restore();
+  X.font='13px sans-serif';X.textAlign='center';X.textBaseline='middle';
+  TARGETS.forEach((t,i)=>{
+    const a=i*1.05+frame*.003,d=gel.r*.45;
+    X.fillStyle='rgba(255,236,200,.22)';X.fillText(t,gel.x+Math.cos(a)*d,gel.y+Math.sin(a*1.3)*d*.8);
+  });
+  // threads
+  for(const p of parts){
+    if(p.st!==1)continue;
+    const d=Math.hypot(p.x-p.hx,p.y-p.hy);
+    if(d<320){
+      X.strokeStyle=EMO[p.emo];X.globalAlpha=Math.max(0,.55*(1-d/320));X.lineWidth=Math.max(.4,2.2*(1-d/320));
+      X.beginPath();X.moveTo(p.hx,p.hy);
+      X.quadraticCurveTo((p.hx+p.x)/2+Math.sin(frame*.05+p.hx)*8,(p.hy+p.y)/2+12*(1-d/320),p.x,p.y);X.stroke();
+    }
+  }
+  X.globalAlpha=1;
+  // home + carried particles
+  for(const p of parts){
+    X.fillStyle=EMO[p.emo];
+    if(p.st===1){
+      X.globalAlpha=.95;X.beginPath();X.arc(p.x,p.y,4.5,0,6.3);X.fill();
+      X.globalAlpha=.85;X.font='11px sans-serif';X.fillStyle='#fff';X.fillText(p.emo,p.x,p.y-11);
+    }else{X.globalAlpha=.7;X.beginPath();X.arc(p.x,p.y,2.4,0,6.3);X.fill()}
+  }
+  X.globalAlpha=1;
+  // objects
+  let infected=0,stains=0;
+  for(const o of objs){
+    const[m,t]=dom(o);if(t)infected++;stains+=t;
+    X.save();X.shadowColor=o.label?EMO[o.label]:'rgba(255,255,255,.35)';X.shadowBlur=o.label?26:14;
+    X.fillStyle='#f3f1ec';X.beginPath();X.arc(o.x,o.y,o.r,0,6.3);X.fill();X.restore();
+    X.save();X.beginPath();X.arc(o.x,o.y,o.r,0,6.3);X.clip();
+    if(m){X.fillStyle=EMO[m];X.globalAlpha=Math.min(.55,t*.045);X.fillRect(o.x-o.r,o.y-o.r,o.r*2,o.r*2)}
+    X.globalAlpha=.85;
+    for(const s of o.stains){
+      X.fillStyle=EMO[s.emo];X.beginPath();
+      X.arc(o.x+Math.cos(s.a)*s.d,o.y+Math.sin(s.a)*s.d,s.s,0,6.3);X.fill();
+    }
+    X.restore();X.globalAlpha=1;
+    X.font='12px sans-serif';X.textAlign='center';
+    X.fillStyle=o.label?EMO[o.label]:'rgba(236,232,223,.4)';
+    X.fillText(o.label?`‘${o.label}’의 대상`:'아직 무구한 오브제',o.x,o.y+o.r+16);
+  }
+  // hand
+  if(hand.on){
+    const c=parts.filter(p=>p.st===1),col=c.length?EMO[c[0].emo]:'#ece8df';
+    X.strokeStyle=col;X.lineWidth=1.5;X.globalAlpha=.9;
+    X.beginPath();X.arc(hand.x,hand.y,9+c.length*.4,0,6.3);X.stroke();X.globalAlpha=1;
+  }
+  document.getElementById('stat').innerHTML=
+    `오염된 오브제 <b>${infected}/${objs.length}</b> · 달라붙은 입자 <b>${stains}</b>`+(log?`<br>${log}`:'');
+}
+function loop(){step();draw();requestAnimationFrame(loop)}
+layout();loop();
+</script>
+</body>
+</html>
