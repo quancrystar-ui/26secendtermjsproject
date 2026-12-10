@@ -172,6 +172,30 @@ main{flex:1;display:flex;align-items:center;padding:4px clamp(10px,2vw,24px);min
 #histBody .photos{margin-bottom:6px}
 #histBody .illnote{font-size:11.5px!important;color:#8d877a!important;line-height:1.5!important;margin:0 0 14px!important}
 
+
+/* ── 역사 패널 정리: 한눈에 · 숫자 카드 · 소제목 · 접는 출처 ── */
+#histBody p{font-size:14px;line-height:1.75;margin-bottom:0}
+#histBody .gist{border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:10px 14px 11px;margin-bottom:14px;background:var(--paper)}
+#histBody .gist>b{display:block;font-size:11px;letter-spacing:.14em;color:var(--mid);margin-bottom:4px}
+#histBody .gist ul{list-style:none;padding:0;margin:0}
+#histBody .gist li{font-size:14px;font-weight:700;line-height:1.55;padding:4px 0 4px 16px;position:relative;word-break:keep-all}
+#histBody .gist li::before{content:"";position:absolute;left:0;top:.82em;width:7px;height:7px;background:var(--ink)}
+#histBody .gist li+li{border-top:1px dotted #b9b2a2}
+#histBody .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-bottom:14px}
+#histBody .nums div{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;border:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);padding:8px 10px;background:var(--cream)}
+#histBody .nums b{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:900;line-height:1.25;white-space:normal;word-break:keep-all}
+#histBody .nums span{font-size:11px;line-height:1.4;color:var(--mid)}
+#histBody .para{border-left:3px solid var(--ink);padding:0 0 0 12px;margin:0 0 14px}
+#histBody .para .phd{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;margin-bottom:3px}
+#histBody .crisisBox{margin:18px 0 12px}
+#histBody .crisisBox>b{display:block;font-size:11px;letter-spacing:.14em;color:var(--mid);margin-bottom:5px}
+#histBody .srcd{margin-top:18px;border-top:1.5px solid var(--ink);padding-top:10px}
+#histBody .srcd summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--mid);list-style:none}
+#histBody .srcd summary::-webkit-details-marker{display:none}
+#histBody .srcd summary::before{content:"＋ "}
+#histBody .srcd[open] summary::before{content:"－ "}
+#histBody .srcd ol{margin-top:8px}
+
 /* ── 3장면: 직접 그린 노동 장면 — 구름이 흐르고, 사람들이 일함 ── */
 .s3-art{position:absolute;right:2.5%;top:3%;height:76%;aspect-ratio:2576/1840;max-width:68%;overflow:hidden;z-index:1}
 .s3-art img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
@@ -705,26 +729,43 @@ HIST.splice(3,0,{tag:'4막 · 1937년 10월 – 1938년 4월',title:'땅속에�
  crisis:'땅 위에는 눈보라가, 땅 밑에는 추위와 굶주림이 있었습니다. 이 첫 겨울을 버텨 낸 사람들이 봄이 오자 수로를 파기 시작했습니다.',
  nums:[['토굴 생활','1937.10.9 – 1938.4.10'],['기간','약 반년'],['이송·첫해 희생 추정','1만 6,500~5만 명']],
  src:[['Wikipedia, Kazakhstan–Korea Friendship Park (바슈토베 토굴 정착지)','https://en.wikipedia.org/wiki/Kazakhstan%E2%80%93Korea_Friendship_Park'],['포스타입, 우슈토베·바슈토베 고려인 초기 정착지','https://www.postype.com/@ssyongtoon/post/16890741']],note:RIVER_NOTE});
+const HIST_GIST=[
+{keys:['1911년 신한촌 건설, 4년 만에 인구 1만 명 가까이','권업회: 국외 독립운동의 중심, 1914년 강제 해산','최재형·홍범도, 연해주의 독립운동가들'],
+ heads:['신한촌의 탄생','권업회','최재형, ‘페치카’','홍범도 장군']},
+{keys:['1937.8.21 스탈린·몰로토프, 강제이주 결정에 서명','124편의 열차가 약 6,400km를 달림','이송·첫해 희생 추정 1만 6,500~5만 명'],
+ heads:['이주 결정','며칠 전의 통보','124편의 열차','희생']},
+{keys:['객차가 아닌 가축·화물 칸','한 달 가까이 시베리아를 가로지름','멈춘 역마다 눈밭에 가족을 묻었다고 전해짐'],
+ heads:['가축 칸','한 달의 횡단','눈밭의 무덤']},
+{keys:['우슈토베, 집 한 채 없는 벌판에 내려짐','바슈토베 언덕 토굴에서 반년','그 겨울을 넘기지 못한 사람도 많았음'],
+ heads:['우슈토베 벌판','토굴','가장 추운 곳']},
+{keys:['늪과 갈대밭에 수로를 내고 벼농사 시작','김병화의 북극성 집단농장, 노동영웅 두 차례','1938 한인 학교 폐쇄, ‘행정 유형자’로 이동 제한'],
+ heads:['첫 겨울','치르치크의 갈대밭','벼농사와 김병화']},
+{keys:['1991 소련 해체 뒤 다시 떠난 길','한국 체류 고려인, 11년 새 다섯 배','2021 홍범도 장군 유해 귀환'],
+ heads:['다시 떠난 길','한국의 고려인마을','국적 회복','홍범도 장군의 귀환']}];
 const hist=document.getElementById('hist'),histBody=document.getElementById('histBody');
 let histOpen=false,wasPaused=false,histFrom=null;
 function openHist(i,toSrc){
   const h=HIST[i];if(!h)return;
   document.getElementById('histTag').textContent=h.tag;
   document.getElementById('histTitle').textContent=h.title;
+  const G=HIST_GIST[i]||{};
   histBody.innerHTML=
     `<div class="meta">${h.meta.map(m=>`<span>${m}</span>`).join('')}</div>`+
+    (G.keys?`<div class="gist"><b>한눈에</b><ul>${G.keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>`:'')+
+    `<div class="nums">${h.nums.map(n=>`<div><b>${n[1]}</b><span>${n[0]}</span></div>`).join('')}</div>`+
     `<div class="photos">${h.photos.map(k=>`<figure class="ill">${ILL[k].svg}<figcaption>${ILL[k].cap}</figcaption></figure>`).join('')}</div>`+
-    h.body.map(x=>`<p>${x}</p>`).join('')+
-    (h.crisis?`<h4>위기의 순간</h4><p class="crisisP">${h.crisis}</p>`:'')+
+    `<h4>이야기</h4>`+
+    h.body.map((x,j)=>`<div class="para">${G.heads&&G.heads[j]?`<b class="phd">${G.heads[j]}</b>`:''}<p>${x}</p></div>`).join('')+
+    (h.crisis?`<div class="crisisBox"><b>위기의 순간</b><p class="crisisP">${h.crisis}</p></div>`:'')+
     (i===1?`<p><button class="more" type="button" onclick="openCmp()">희생 규모, 얼마나 많은 숫자일까 →</button></p>`:'')+
-    `<h4>숫자로 보기</h4><div class="nums">${h.nums.map(n=>`<div><span>${n[0]}</span><b>${n[1]}</b></div>`).join('')}</div>`+
+    `<details class="srcd" id="histSrc"><summary>출처${h.note?' · 주석':''}</summary>`+
     (h.note?`<p class="note">${h.note}</p>`:'')+
-    `<h4 id="histSrc">출처</h4><ol>${h.src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ol>`;
+    `<ol>${h.src.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a></li>`).join('')}</ol></details>`;
   histBody.scrollTop=0;
   if(!histOpen){wasPaused=document.body.classList.contains('paused');histFrom=document.activeElement}
   document.body.classList.add('paused');
   frame.classList.add('histOpen');hist.setAttribute('aria-hidden','false');histOpen=true;
-  setTimeout(()=>{document.getElementById('histClose').focus({preventScroll:true});if(toSrc){const s=document.getElementById('histSrc');histBody.scrollTop=s.offsetTop-12}},60);
+  setTimeout(()=>{document.getElementById('histClose').focus({preventScroll:true});if(toSrc){const s=document.getElementById('histSrc');s.open=true;histBody.scrollTop=s.offsetTop-12}},60);
 }
 function closeHist(){
   if(!histOpen)return;
