@@ -1102,6 +1102,13 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 .vwrap{position:relative}
 .vid.empty .vplay{display:none}
 .vwrap.playing .vplay{display:none}
+.p2doc .poem{margin:34px 0 4px;padding:26px 30px 22px;border-left:6px solid var(--emo);background:rgba(184,50,31,.05);max-width:620px}
+.p2doc .poem small{color:var(--emo);margin-bottom:14px}
+.p2doc .poem p{margin:0;font-family:'Noto Serif KR',serif;font-weight:700;font-size:clamp(17px,1.6vw,21px);line-height:1.9;word-break:keep-all}
+.p2doc .poem p em{font-style:normal;color:var(--emo);font-weight:900}
+.p2doc .poem p.last{margin-top:10px;font-weight:900;color:var(--emo);font-size:clamp(19px,1.9vw,25px)}
+.p2doc .poem p.todo{color:var(--mid);font-weight:500;font-size:14px;font-family:inherit;border-bottom:1px dashed rgba(13,13,13,.25)}
+.p2doc .poem cite{display:block;margin-top:16px;font-style:normal;font-size:12.5px;color:var(--ink2)}
 .p2doc .fbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px 16px;background:var(--paper);border-bottom:1.5px solid rgba(13,13,13,.18)}
 .p2doc .fclose{font:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:7px 13px;cursor:pointer;z-index:2}
 .p2doc small{display:block;font-size:12px;font-weight:900;letter-spacing:.24em;color:var(--emo);margin-bottom:10px}
@@ -1231,6 +1238,20 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <tr><td class="s">+ 스스로의 선택</td><td>고려인 아버지와 러시아인 어머니 사이에서 태어난 카자흐스탄 미술가 리 까밀라는, 18세에 여권을 잃어버렸다고 신고하고 민족 표기를 '고려인'으로 고쳤다.</td></tr>
 </table>
 
+<!-- ===== 김준 「나는 고려사람이다」 (부분) =====
+  붙여 넣는 방법: 아래 각 줄의 "N행 — 여기에 시를 붙여 넣으세요" 글자를 지우고 그 행의 시를 넣은 뒤, class="todo"를 지우세요.
+  강조할 단어는 <em>어머니</em> 처럼 em으로 감싸면 빨갛게 됩니다. 마지막 행은 class="last" 줄에 넣으세요. -->
+<div class="poem" aria-label="김준, 나는 고려사람이다 (부분)">
+<small>고려인의 목소리</small>
+<p class="todo">1행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 1행 -->
+<p class="todo">2행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 2행 -->
+<p class="todo">3행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 3행 -->
+<p class="todo">4행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 4행 -->
+<p class="todo">5행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 5행 -->
+<p class="last todo">마지막 행 — 여기에 붙여 넣으세요</p><!-- ▲ 마지막 행 (빨간색) -->
+<cite>김준, 「나는 고려사람이다」 (부분) · 1세대 고려인 시인</cite>
+</div>
+<!-- ===== 시 끝 ===== -->
 <p class="closing">경계는 핏줄에도, 얼굴에도 있지 않다.<br>경계는 <em>감정</em>과 <em>제도</em>가 긋는다.</p>
 
 <p class="fsrc">출처 · 찾기쉬운 생활법령정보 「재외동포의 개념」 · 『한국교육신문』 「고려인 4세에게 교육은 생존의 길」 · 법무부 보도자료 「고려인 등 재외동포 범위를 4세대 이후까지 확대합니다」(2019. 1. 25), 「재외동포 비자 통합 석 달 만에 3만 6천 명 전환」(2026. 5. 27) · 「고려인동포 합법적 체류자격 취득 및 정착 지원을 위한 특별법」 제2조 · Jungeun Kim et al., "The Origin and Composition of Korean Ethnicity Analyzed by Ancient and Present-Day Genome Sequences," Genome Biology and Evolution (2020) · 『재외한인연구』 「독립국가연합 고려인의 사회 정체성과 언어 사용 실태」 · 정영숙·박영선, 『동아시아식생활학회지』 19(5) (2009) · 최인나, 「러시아 한인 작가의 민족 정체성 연구」 · 『프레시안』 「나는 한국에서 환대받는 존재입니까」 · 『서울신문』 리 까밀라 인터뷰 (2026. 5. 18)</p>
