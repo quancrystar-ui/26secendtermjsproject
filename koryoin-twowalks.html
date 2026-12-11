@@ -1075,12 +1075,9 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 .p2docBtn{position:absolute;z-index:8;right:3%;bottom:6%;font-size:13px;padding:9px 15px;display:none;background:var(--paper);border:2px solid var(--emo);color:var(--emo);font-weight:900}
 .p2docBtn:hover{background:var(--emo);color:var(--paper)}
 .part2 .p2docBtn{display:block}
-.p2mini{position:absolute;z-index:8;right:3%;bottom:calc(6% + 52px);width:min(280px,34vw);margin:0;display:none;background:#111;border:2px solid var(--emo);cursor:pointer}
-.part2 .p2mini{display:block}
-.p2mini video{display:block;width:100%;height:auto;pointer-events:none}
-.p2mini .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff;font-weight:900;font-size:14px;letter-spacing:.02em}
-.p2mini.playing .pl{display:none}
-.p2mini figcaption{position:absolute;left:0;top:-22px;font-size:11px;font-weight:900;color:var(--emo);background:var(--paper);padding:2px 6px}
+#histBody figure.hvid{margin:0 0 14px;border:2px solid var(--ink);background:#111}
+#histBody figure.hvid video{display:block;width:100%;height:auto;background:#111}
+#histBody figure.hvid figcaption{font-size:11.5px;line-height:1.5;color:var(--mid);padding:6px 8px;border-top:1.5px solid var(--ink);background:var(--paper)}
 
 .p2doc{position:absolute;inset:0;z-index:60;background:var(--paper);overflow:auto;display:none;cursor:auto;user-select:text}
 .p2doc.on{display:block}
@@ -1291,23 +1288,30 @@ docButton(2,'p2fear','공포는 어떻게 몸집을 키웠나 · 1928–1937 →
 docButton(0,'p2silence','잊힌 반세기 · 침묵이 깨지기까지 1937–1993 →');
 docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →');
 {const fig=document.getElementById('p2borderVid'),v=fig.querySelector('video');
- // 6막 화면 위 작은 영상: 누르면 바로 재생/일시정지
- const mini=document.createElement('figure');mini.className='p2mini';
- mini.innerHTML='<video playsinline muted loop preload="auto"></video><div class="pl">▶ 눌러서 재생</div><figcaption>KBS 「파노라마」 · 김인수의 5대손</figcaption>';
- panels[5].appendChild(mini);const mv=mini.querySelector('video');
- ['wheel','pointerdown','touchstart','touchmove','mousedown'].forEach(ev=>mini.addEventListener(ev,e=>e.stopPropagation()));
- mini.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();window.__p2loadVid();
-   if(mv.paused){mv.muted=true;const pr=mv.play();if(pr)pr.catch(()=>{})}else mv.pause()});
- mv.addEventListener('play',()=>mini.classList.add('playing'));mv.addEventListener('pause',()=>mini.classList.remove('playing'));
- // 영상은 HTML 안에 글자(base64)로 들어 있고, 브라우저 안에서 영상 파일(Blob)로 바꿔 재생한다. 사파리도 재생됨
+ // 영상은 HTML 안에 글자(base64)로 들어 있다. 먼저 브라우저 안 영상 파일(Blob)로, 안 되면 data 주소로 재생
+ let url=null,dataUrl=null;
+ const getData=()=>{const el=document.getElementById('p2vidData');return el?el.textContent.trim():null};
+ const getUrl=()=>{if(url)return url;const b64=getData();if(!b64)return null;
+   try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+     url=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}catch(e){url='data:video/mp4;base64,'+b64}return url};
+ const attach=(vid,onFail)=>{const u=getUrl();if(!u){onFail&&onFail();return}
+   let tried=false;vid.addEventListener('error',()=>{if(!tried&&u.startsWith('blob:')){tried=true;vid.src='data:video/mp4;base64,'+getData();vid.load()}else onFail&&onFail()});
+   vid.src=u;vid.load()};
  let loaded=false;
- window.__p2loadVid=()=>{if(loaded)return;loaded=true;
-   const el=document.getElementById('p2vidData');if(!el){fig.classList.add('empty');mini.remove();return}
-   try{const bin=atob(el.textContent.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-     const url=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.src=url;v.load();mv.src=url;mv.load()}catch(e){fig.classList.add('empty')}};
+ window.__p2loadVid=()=>{if(loaded)return;loaded=true;attach(v,()=>fig.classList.add('empty'))};
  v.addEventListener('loadedmetadata',()=>fig.classList.remove('empty'));
- v.addEventListener('error',()=>{if(v.getAttribute('src'))fig.classList.add('empty')});
- setTimeout(()=>window.__p2loadVid(),300);}
+ // 6막 「역사 더 보기」 패널 안에 영상 넣기 (1부·2부 모두). 누르면 바로 재생
+ const hb=document.getElementById('histBody'),ht=document.getElementById('histTag');
+ if(hb&&ht){
+   new MutationObserver(()=>{
+     if(!/^6막/.test(ht.textContent.trim())||hb.querySelector('figure.hvid'))return;
+     const f=document.createElement('figure');f.className='hvid';
+     f.innerHTML='<video controls playsinline muted loop preload="metadata"></video><figcaption>KBS 「파노라마」 화면 갈무리. 1916년 하얼빈에서 찍은 사진 속 김인수와, 그의 5대손 바코프 아나톨리(24). ▶를 누르면 재생돼요 (소리 없음)</figcaption>';
+     const anchor=hb.querySelector('.nums')||hb.querySelector('.photos')||hb.querySelector('h4');
+     anchor?hb.insertBefore(f,anchor):hb.prepend(f);
+     attach(f.querySelector('video'),()=>f.remove());
+   }).observe(hb,{childList:true});
+ }}
 
 const goPanel=i=>{const b=document.querySelector(`#nav button[data-i="${i}"]`);if(b)b.click()};
 const activeIdx=()=>{const W=scroller.clientWidth||1;return Math.round((scroller.scrollWidth-W-scroller.scrollLeft)/W)};
