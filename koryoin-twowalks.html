@@ -1294,9 +1294,12 @@ docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →
  const getUrl=()=>{if(url)return url;const b64=getData();if(!b64)return null;
    try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
      url=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}catch(e){url='data:video/mp4;base64,'+b64}return url};
- const attach=(vid,onFail)=>{const u=getUrl();if(!u){onFail&&onFail();return}
-   let tried=false;vid.addEventListener('error',()=>{if(!tried&&u.startsWith('blob:')){tried=true;vid.src='data:video/mp4;base64,'+getData();vid.load()}else onFail&&onFail()});
-   vid.src=u;vid.load()};
+ // 순서: ① 깃허브 사이트에서는 옆에 있는 mp4 파일 → ② HTML 안 영상을 Blob으로 → ③ data 주소
+ const attach=(vid,onFail)=>{const srcs=[];
+   if(/^https?:/.test(location.protocol))srcs.push('koryoin-boundary.mp4');
+   const u=getUrl();if(u)srcs.push(u);if(u&&u.startsWith('blob:'))srcs.push('data:video/mp4;base64,'+getData());
+   let k=0;const next=()=>{if(k>=srcs.length){onFail&&onFail();return}vid.src=srcs[k++];vid.load()};
+   vid.addEventListener('error',()=>{if(vid.getAttribute('src'))next()});next()};
  let loaded=false;
  window.__p2loadVid=()=>{if(loaded)return;loaded=true;attach(v,()=>fig.classList.add('empty'))};
  v.addEventListener('loadedmetadata',()=>fig.classList.remove('empty'));
@@ -1309,7 +1312,7 @@ docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →
      f.innerHTML='<video controls playsinline muted loop preload="metadata"></video><figcaption>KBS 「파노라마」 화면 갈무리. 1916년 하얼빈에서 찍은 사진 속 김인수와, 그의 5대손 바코프 아나톨리(24). ▶를 누르면 재생돼요 (소리 없음)</figcaption>';
      const anchor=hb.querySelector('.nums')||hb.querySelector('.photos')||hb.querySelector('h4');
      anchor?hb.insertBefore(f,anchor):hb.prepend(f);
-     attach(f.querySelector('video'),()=>f.remove());
+     attach(f.querySelector('video'),()=>{f.querySelector('figcaption').insertAdjacentHTML('afterbegin','<b style="color:#B8321F">이 화면에서는 영상을 불러오지 못했어요. 파일을 내려받아 크롬이나 사파리로 열어 주세요.</b><br>')});
    }).observe(hb,{childList:true});
  }}
 
