@@ -1081,8 +1081,9 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 
 .p2doc{position:absolute;inset:0;z-index:60;background:var(--paper);overflow:auto;display:none;cursor:auto;user-select:text}
 .p2doc.on{display:block}
-.p2doc .fin{max-width:1060px;margin:0 auto;padding:44px 36px 60px}
-.p2doc .fclose{position:sticky;top:12px;float:right;font:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:7px 13px;cursor:pointer;z-index:2}
+.p2doc .fin{max-width:1060px;margin:0 auto;padding:24px 36px 60px}
+.p2doc .fbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px 16px;background:var(--paper);border-bottom:1.5px solid rgba(13,13,13,.18)}
+.p2doc .fclose{font:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:7px 13px;cursor:pointer;z-index:2}
 .p2doc small{display:block;font-size:12px;font-weight:900;letter-spacing:.24em;color:var(--emo);margin-bottom:10px}
 .p2doc h2{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(26px,3vw,40px);line-height:1.25;word-break:keep-all}
 .p2doc .flead{margin-top:12px;font-size:15px;line-height:1.8;color:var(--ink2);font-weight:500;max-width:760px;word-break:keep-all}
@@ -1279,6 +1280,8 @@ function docButton(panelIdx,docId,label){
   const b=document.createElement('button');b.className='btn p2docBtn';b.type='button';b.textContent=label;
   panels[panelIdx].appendChild(b);
   const d=document.getElementById(docId);frame.appendChild(d);
+  // 닫기 버튼은 맨 위 오른쪽 띠에 고정: 스크롤해도 본문을 가리지 않음
+  {const bar=document.createElement('div');bar.className='fbar';bar.appendChild(d.querySelector('.fclose'));d.prepend(bar)}
   const open=on=>{d.classList.toggle('on',on);if(on){d.scrollTop=0;d.querySelector('.fclose').focus();const v=d.querySelector('video');if(v){if(window.__p2loadVid)window.__p2loadVid();v.muted=true;try{v.currentTime=0}catch(e){};const pr=v.play();if(pr)pr.catch(()=>{})}}else{const v=d.querySelector('video');if(v)v.pause();b.focus()}};
   b.onclick=e=>{e.stopPropagation();open(true)};
   d.querySelector('.fclose').onclick=e=>{e.stopPropagation();open(false)};
