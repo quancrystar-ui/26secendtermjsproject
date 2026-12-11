@@ -393,6 +393,15 @@ footer{padding:6px clamp(10px,2vw,24px) 12px;flex:none;z-index:30}
 .arrows .btn{width:34px;padding:4px 0;font-size:12px}
 @media(max-width:700px){.node small{display:none}.node{width:auto}.s1 .act{display:none}.ph{left:6%!important;top:48%}.act b{font-size:18px}#flabel{display:none}.tools .btn:not(#playBtn):not(#ovBtn):not(#soundBtn){display:none}.cap{max-width:calc(100% - 28px)}.node b{display:none;font-size:10px;white-space:nowrap}.node.cur b{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.s2-train{transform:none!important}.s4-plane{transform:translate(-16%,26%) scale(.86) rotate(4deg)!important;opacity:1!important}}
+
+/* ── 5막·6막 전체 그림: 3·4막처럼 화면을 꽉 채움 (비율 유지, 넘치는 부분은 잘림) ── */
+.panel.s3,.panel.s4{container-type:size;overflow:hidden}
+.s3-art,.s4-art{left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;max-width:none!important;transform:translate(-50%,-50%);z-index:1}
+.s3-art{width:max(102cqw,calc(106cqh * 2576 / 1840))!important;height:auto!important}
+.s4-art{width:max(102cqw,calc(106cqh * 3508 / 2480))!important;height:auto!important}
+.s3 .cap,.s4 .cap{z-index:5}
+.s3>.act b,.s3>.act span{text-shadow:0 0 6px #F7F5F0,0 0 3px #F7F5F0,0 0 12px #F7F5F0}
+.s4>.act b,.s4>.act span{color:#F7F5F0!important;text-shadow:0 0 8px #0D0D0D,0 0 3px #0D0D0D!important}
 </style>
 </head>
 <body>
