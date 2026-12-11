@@ -2,6 +2,22 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<template id="kimjunPoem">
+<!-- ===== 김준 「나는 고려사람이다」 (부분) — 6막 「경계는 어디인가」 화면에 나오는 시 =====
+  붙여 넣는 방법: 아래 각 줄의 "N행 — 여기에 시를 붙여 넣으세요" 글자를 지우고 그 행의 시를 넣은 뒤, class="todo"를 지우세요.
+  강조할 단어는 <em>어머니</em> 처럼 em으로 감싸면 빨갛게 됩니다. 마지막 행은 class="last" 줄에 넣으세요. -->
+<div class="poem" aria-label="김준, 나는 고려사람이다 (부분)">
+<small>고려인의 목소리</small>
+<p class="todo">1행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 1행 -->
+<p class="todo">2행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 2행 -->
+<p class="todo">3행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 3행 -->
+<p class="todo">4행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 4행 -->
+<p class="todo">5행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 5행 -->
+<p class="last todo">마지막 행 — 여기에 붙여 넣으세요</p><!-- ▲ 마지막 행 (빨간색) -->
+<cite>김준, 「나는 고려사람이다」 (부분) · 1세대 고려인 시인</cite>
+</div>
+<!-- ===== 시 끝 ===== -->
+</template>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>100년의 행군 — 고려인 이주 그래픽 노블</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1238,20 +1254,7 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <tr><td class="s">+ 스스로의 선택</td><td>고려인 아버지와 러시아인 어머니 사이에서 태어난 카자흐스탄 미술가 리 까밀라는, 18세에 여권을 잃어버렸다고 신고하고 민족 표기를 '고려인'으로 고쳤다.</td></tr>
 </table>
 
-<!-- ===== 김준 「나는 고려사람이다」 (부분) =====
-  붙여 넣는 방법: 아래 각 줄의 "N행 — 여기에 시를 붙여 넣으세요" 글자를 지우고 그 행의 시를 넣은 뒤, class="todo"를 지우세요.
-  강조할 단어는 <em>어머니</em> 처럼 em으로 감싸면 빨갛게 됩니다. 마지막 행은 class="last" 줄에 넣으세요. -->
-<div class="poem" aria-label="김준, 나는 고려사람이다 (부분)">
-<small>고려인의 목소리</small>
-<p class="todo">1행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 1행 -->
-<p class="todo">2행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 2행 -->
-<p class="todo">3행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 3행 -->
-<p class="todo">4행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 4행 -->
-<p class="todo">5행 — 여기에 시를 붙여 넣으세요</p><!-- ▲ 시 5행 -->
-<p class="last todo">마지막 행 — 여기에 붙여 넣으세요</p><!-- ▲ 마지막 행 (빨간색) -->
-<cite>김준, 「나는 고려사람이다」 (부분) · 1세대 고려인 시인</cite>
-</div>
-<!-- ===== 시 끝 ===== -->
+<div id="p2poemSlot"></div>
 <p class="closing">경계는 핏줄에도, 얼굴에도 있지 않다.<br>경계는 <em>감정</em>과 <em>제도</em>가 긋는다.</p>
 
 <p class="fsrc">출처 · 찾기쉬운 생활법령정보 「재외동포의 개념」 · 『한국교육신문』 「고려인 4세에게 교육은 생존의 길」 · 법무부 보도자료 「고려인 등 재외동포 범위를 4세대 이후까지 확대합니다」(2019. 1. 25), 「재외동포 비자 통합 석 달 만에 3만 6천 명 전환」(2026. 5. 27) · 「고려인동포 합법적 체류자격 취득 및 정착 지원을 위한 특별법」 제2조 · Jungeun Kim et al., "The Origin and Composition of Korean Ethnicity Analyzed by Ancient and Present-Day Genome Sequences," Genome Biology and Evolution (2020) · 『재외한인연구』 「독립국가연합 고려인의 사회 정체성과 언어 사용 실태」 · 정영숙·박영선, 『동아시아식생활학회지』 19(5) (2009) · 최인나, 「러시아 한인 작가의 민족 정체성 연구」 · 『프레시안』 「나는 한국에서 환대받는 존재입니까」 · 『서울신문』 리 까밀라 인터뷰 (2026. 5. 18)</p>
@@ -1390,6 +1393,9 @@ window.__p2addPlay=function(v){if(!v||v.__pb)return;v.__pb=1;
   v.addEventListener('click',e=>{e.stopPropagation()});
   if(!v.paused)w.classList.add('playing');};
 window.__p2addPlay(document.querySelector('#p2borderVid video'));
+
+/* 김준 시: 파일 맨 위 <template id="kimjunPoem">에서 6막 근거 자료 화면으로 옮겨 온다 */
+{const t=document.getElementById('kimjunPoem'),slot=document.getElementById('p2poemSlot');if(t&&slot)slot.replaceWith(t.content.cloneNode(true));}
 
 const goPanel=i=>{const b=document.querySelector(`#nav button[data-i="${i}"]`);if(b)b.click()};
 const activeIdx=()=>{const W=scroller.clientWidth||1;return Math.round((scroller.scrollWidth-W-scroller.scrollLeft)/W)};
