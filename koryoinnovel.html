@@ -44,6 +44,10 @@ header{padding:12px clamp(10px,2vw,24px) 6px;flex:none;z-index:30}
 .hbar{align-items:center}
 nav{display:flex;gap:4px;flex-wrap:nowrap}
 .tools{display:flex;gap:6px}
+.story{display:flex;align-items:center;gap:10px}
+.story #ovBtn{flex:none;position:relative;margin-right:4px}
+.story #ovBtn::after{content:"";position:absolute;right:-9px;top:15%;bottom:15%;border-right:1.5px solid var(--ink);opacity:.35}
+@media(max-width:700px){.story #ovBtn::after{display:none}.story #ovBtn{margin-right:0}}
 @media(max-width:1180px){nav{display:none}}
 
 /* stage */
@@ -398,9 +402,11 @@ footer{padding:6px clamp(10px,2vw,24px) 12px;flex:none;z-index:30}
     <div class="brand">
       <div><h1>100년의 행군</h1></div>
     </div>
-    <nav id="nav" aria-label="장면 이동"></nav>
-    <div class="tools">
+    <div class="story">
       <button class="btn" id="ovBtn">전체 보기</button>
+      <nav id="nav" aria-label="장면 이동"></nav>
+    </div>
+    <div class="tools">
       <button class="btn on" id="playBtn">❚❚ 움직임 정지</button>
       <button class="btn" id="capBtn">내레이션 끄기</button>
       <button class="btn" id="flowBtn" aria-pressed="false">흐름 끄기</button>
