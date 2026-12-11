@@ -411,6 +411,7 @@ footer{padding:6px clamp(10px,2vw,24px) 12px;flex:none;z-index:30}
 .panel.s1::after,.panel.s25::after,.panel.s3d::after,.panel.s3::after,.panel.s4::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;
   background:linear-gradient(to bottom,rgba(247,245,240,0) 0%,rgba(247,245,240,.6) 30%,rgba(247,245,240,.92) 52%,rgba(247,245,240,.94) 100%);transition:opacity .4s}
 .hideflow .panel::after{opacity:0}
+.part2 .panel::after{opacity:0}
 .panel .cap{z-index:5}
 </style>
 </head>
@@ -428,14 +429,14 @@ footer{padding:6px clamp(10px,2vw,24px) 12px;flex:none;z-index:30}
     <div class="tools">
       <button class="btn on" id="playBtn">❚❚ 움직임 정지</button>
       <button class="btn" id="capBtn">내레이션 끄기</button>
-      <button class="btn" id="flowBtn" aria-pressed="false">흐름 끄기</button>
+      <button class="btn" id="flowBtn" aria-pressed="true">흐름 켜기</button>
       <button class="btn" id="soundBtn" aria-pressed="false">♪ 소리 켜기</button>
     </div>
   </div>
 </header>
 
 <main>
-  <div id="frame" class="box">
+  <div id="frame" class="box hideflow">
     <div id="scroller"><div id="track">
       <svg id="river" aria-hidden="true" preserveAspectRatio="none"><defs><clipPath id="rclip"><rect id="rclipR" x="0" y="-100" width="0" height="1200"/></clipPath></defs><g clip-path="url(#rclip)" id="rg"></g></svg>
       <div id="rlabels"></div>
