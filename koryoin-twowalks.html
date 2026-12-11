@@ -411,7 +411,6 @@ footer{padding:6px clamp(10px,2vw,24px) 12px;flex:none;z-index:30}
 .panel.s1::after,.panel.s25::after,.panel.s3d::after,.panel.s3::after,.panel.s4::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;z-index:2;pointer-events:none;
   background:linear-gradient(to bottom,rgba(247,245,240,0) 0%,rgba(247,245,240,.6) 30%,rgba(247,245,240,.92) 52%,rgba(247,245,240,.94) 100%);transition:opacity .4s}
 .hideflow .panel::after{opacity:0}
-.part2 .panel::after{opacity:0}
 .panel .cap{z-index:5}
 
 /* ── 틀 없애기: 상단 바 · 그림 프레임 · 하단 바 · 막 사이 구분선 ── */
@@ -1076,6 +1075,13 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 .p2docBtn{position:absolute;z-index:8;right:3%;bottom:6%;font-size:13px;padding:9px 15px;display:none;background:var(--paper);border:2px solid var(--emo);color:var(--emo);font-weight:900}
 .p2docBtn:hover{background:var(--emo);color:var(--paper)}
 .part2 .p2docBtn{display:block}
+.p2mini{position:absolute;z-index:8;right:3%;bottom:calc(6% + 52px);width:min(280px,34vw);margin:0;display:none;background:#111;border:2px solid var(--emo);cursor:pointer}
+.part2 .p2mini{display:block}
+.p2mini video{display:block;width:100%;height:auto;pointer-events:none}
+.p2mini .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);color:#fff;font-weight:900;font-size:14px;letter-spacing:.02em}
+.p2mini.playing .pl{display:none}
+.p2mini figcaption{position:absolute;left:0;top:-22px;font-size:11px;font-weight:900;color:var(--emo);background:var(--paper);padding:2px 6px}
+
 .p2doc{position:absolute;inset:0;z-index:60;background:var(--paper);overflow:auto;display:none;cursor:auto;user-select:text}
 .p2doc.on{display:block}
 .p2doc .fin{max-width:1060px;margin:0 auto;padding:44px 36px 60px}
@@ -1285,14 +1291,23 @@ docButton(2,'p2fear','공포는 어떻게 몸집을 키웠나 · 1928–1937 →
 docButton(0,'p2silence','잊힌 반세기 · 침묵이 깨지기까지 1937–1993 →');
 docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →');
 {const fig=document.getElementById('p2borderVid'),v=fig.querySelector('video');
- // 영상은 HTML 안에 글자(base64)로 들어 있고, 처음 열 때 브라우저 안에서 영상 파일(Blob)로 바꿔 재생한다. 사파리도 재생됨
+ // 6막 화면 위 작은 영상: 누르면 바로 재생/일시정지
+ const mini=document.createElement('figure');mini.className='p2mini';
+ mini.innerHTML='<video playsinline muted loop preload="auto"></video><div class="pl">▶ 눌러서 재생</div><figcaption>KBS 「파노라마」 · 김인수의 5대손</figcaption>';
+ panels[5].appendChild(mini);const mv=mini.querySelector('video');
+ ['wheel','pointerdown','touchstart','touchmove','mousedown'].forEach(ev=>mini.addEventListener(ev,e=>e.stopPropagation()));
+ mini.addEventListener('click',e=>{e.stopPropagation();e.preventDefault();window.__p2loadVid();
+   if(mv.paused){mv.muted=true;const pr=mv.play();if(pr)pr.catch(()=>{})}else mv.pause()});
+ mv.addEventListener('play',()=>mini.classList.add('playing'));mv.addEventListener('pause',()=>mini.classList.remove('playing'));
+ // 영상은 HTML 안에 글자(base64)로 들어 있고, 브라우저 안에서 영상 파일(Blob)로 바꿔 재생한다. 사파리도 재생됨
  let loaded=false;
  window.__p2loadVid=()=>{if(loaded)return;loaded=true;
-   const el=document.getElementById('p2vidData');if(!el){fig.classList.add('empty');return}
+   const el=document.getElementById('p2vidData');if(!el){fig.classList.add('empty');mini.remove();return}
    try{const bin=atob(el.textContent.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-     v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.load()}catch(e){fig.classList.add('empty')}};
+     const url=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));v.src=url;v.load();mv.src=url;mv.load()}catch(e){fig.classList.add('empty')}};
  v.addEventListener('loadedmetadata',()=>fig.classList.remove('empty'));
- v.addEventListener('error',()=>{if(v.getAttribute('src'))fig.classList.add('empty')});}
+ v.addEventListener('error',()=>{if(v.getAttribute('src'))fig.classList.add('empty')});
+ setTimeout(()=>window.__p2loadVid(),300);}
 
 const goPanel=i=>{const b=document.querySelector(`#nav button[data-i="${i}"]`);if(b)b.click()};
 const activeIdx=()=>{const W=scroller.clientWidth||1;return Math.round((scroller.scrollWidth-W-scroller.scrollLeft)/W)};
