@@ -1178,7 +1178,7 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <div id="p2fear" class="p2doc" role="dialog" aria-modal="true" aria-labelledby="p2fearTitle"><div class="fin">
 <button class="fclose" type="button">닫기 ✕</button>
 <small>2부 · 3막 근거 자료</small>
-<h2 id="p2fearTitle">공포는 어떻게 몸집을 키웠나<br>1928 – 1937</h2>
+<h2 id="p2fearTitle">왜 그들은 쫓겨나게 되었을까<br>1928 – 1937</h2>
 <p class="flead">'간첩'이라는 말은 보고서, 신문, 재판, 지시, 비밀 전보로 옮겨 다닐 때마다 더 많은 사람을 덮었다. 연해주의 고려인들은 기차에 오르기 전에 이미 문서 속에서 추방되고 있었다.</p>
 
 <h3>글로 쓰인 공포의 연표</h3>
@@ -1338,7 +1338,7 @@ function docButton(panelIdx,docId,label){
   d.querySelector('.fclose').onclick=e=>{e.stopPropagation();open(false)};
   ['wheel','keydown','pointerdown','touchstart','touchmove'].forEach(ev=>d.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&e.key==='Escape')open(false)}));
 }
-docButton(2,'p2fear','공포는 어떻게 몸집을 키웠나 · 1928–1937 →');
+docButton(2,'p2fear','왜 그들은 쫓겨나게 되었을까 · 1928–1937 →');
 docButton(0,'p2silence','잊힌 반세기 · 침묵이 깨지기까지 1937–1993 →');
 docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →');
 {const fig=document.getElementById('p2borderVid'),v=fig.querySelector('video');
