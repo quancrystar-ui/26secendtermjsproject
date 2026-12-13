@@ -1120,6 +1120,11 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 .p2doc .p2story .sq{font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(18px,1.8vw,24px);margin:0 0 8px;color:var(--emo)}
 .p2doc .p2story p{margin:0;font-size:15px;line-height:1.75;word-break:keep-all}
 @media(max-width:800px){.p2doc .stats{grid-template-columns:1fr}}
+.p2doc .vpair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin:18px 0 8px}
+.p2doc .vpair figure{margin:0}
+.p2doc .vpair .vid video{aspect-ratio:16/9;object-fit:contain;background:#111}
+.p2doc .vpair .vplay{width:62px;height:62px;font-size:22px}
+@media(max-width:820px){.p2doc .vpair{grid-template-columns:1fr}}
 .p2doc .fbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px 16px;background:var(--paper);border-bottom:1.5px solid rgba(13,13,13,.18)}
 .p2doc .fclose{font:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:7px 13px;cursor:pointer;z-index:2}
 .p2doc small{display:block;font-size:12px;font-weight:900;letter-spacing:.24em;color:var(--emo);margin-bottom:10px}
@@ -1227,11 +1232,21 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <h2 id="p2borderTitle">경계는 어디인가<br>고려인은 어디까지인가</h2>
 <p class="flead">1937년, 일본인과 닮은 얼굴은 추방의 이유가 되었다. 100년 뒤 한국에서는 한국인과 닮지 않은 얼굴이 '동포'를 의심하는 이유가 된다. 같은 얼굴의 논리가 방향만 바꿔 다시 경계를 긋는다.</p>
 
+<div class="vpair">
+<div>
 <figure class="vid empty" id="p2borderVid">
 <video controls playsinline loop preload="auto"></video>
 <div class="vidph">KBS 「파노라마」 영상 · 발표 현장에서 재생합니다</div>
 </figure>
 <figcaption>KBS 「파노라마」</figcaption>
+</div>
+<div>
+<figure class="vid" id="p2villageVid">
+<video controls playsinline preload="auto"></video>
+</figure>
+<figcaption>KBS 「다큐멘터리 3일」 '연해주 고려인 마을 72시간' (2009. 8. 22)</figcaption>
+</div>
+</div>
 
 
 
@@ -1247,10 +1262,6 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <tr><td class="s">+ 스스로의 선택</td><td>고려인 아버지와 러시아인 어머니 사이에서 태어난 카자흐스탄 미술가 리 까밀라는, 18세에 여권을 잃어버렸다고 신고하고 민족 표기를 '고려인'으로 고쳤다.</td></tr>
 </table>
 
-<figure class="vid" id="p2villageVid" style="margin-top:30px">
-<video controls playsinline preload="metadata"></video>
-</figure>
-<figcaption>KBS 「다큐멘터리 3일」 '연해주 고려인 마을 72시간' (2009. 8. 22)</figcaption>
 <h3 class="bhead" style="margin-top:44px">보이지 않는 경계</h3>
 <p class="bsub">서류로 동포가 되어도, 일할 자리는 따로 그어져 있다</p>
 <div class="stats">
