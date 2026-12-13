@@ -1138,6 +1138,12 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 .p2stmt{position:absolute;z-index:7;left:50%;bottom:6%;transform:translateX(-50%);display:none;margin:0;padding:12px 26px;background:rgba(247,245,240,.94);border:2px solid var(--emo);color:var(--emo);font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(18px,2.2vw,32px);line-height:1.35;letter-spacing:-.01em;white-space:nowrap;box-shadow:4px 4px 0 var(--ink)}
 .part2 .p2stmt{display:block}
 @media(max-width:900px){.p2stmt{white-space:normal;width:86%;text-align:center}}
+.p2doc .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 22px}
+.p2doc .reasons div{border:2px solid var(--ink);background:var(--paper);padding:14px 16px 14px;box-shadow:4px 4px 0 var(--ink)}
+.p2doc .reasons b{display:block;font-family:'Black Han Sans','Noto Sans KR',sans-serif;font-weight:400;font-size:26px;color:var(--emo);line-height:1}
+.p2doc .reasons h4{margin:6px 0 6px;font-size:16px;font-weight:900}
+.p2doc .reasons p{margin:0;font-size:13.5px;line-height:1.65;word-break:keep-all}
+@media(max-width:900px){.p2doc .reasons{grid-template-columns:1fr}}
 .p2doc .fbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px 16px;background:var(--paper);border-bottom:1.5px solid rgba(13,13,13,.18)}
 .p2doc .fclose{font:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:7px 13px;cursor:pointer;z-index:2}
 .p2doc small{display:block;font-size:12px;font-weight:900;letter-spacing:.24em;color:var(--emo);margin-bottom:10px}
@@ -1320,29 +1326,19 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <div class="stick"><span>1937</span><span>1986</span><span>1993</span></div>
 </div>
 
-<h3>침묵의 시간</h3>
-<table>
-<tr><td class="d">1937</td><td class="s">『프라우다』</td><td>간첩 이야기는 실었지만 추방 자체는 보도하지 않았다</td></tr>
-<tr><td class="d">1939 이후</td><td class="s">문화 기관 폐쇄</td><td>중앙아시아로 옮겨진 고려인의 문화 기관이 거의 모두 없어졌다. '행정 유형'이라는 법적 제한 아래 놓였다</td></tr>
-<tr><td class="d">1937 – 1985</td><td class="s">침묵</td><td>소련이 개혁·개방될 때까지 고려인들은 강제이주의 사연을 어디에도 호소하지 못하고 가슴에 묻은 채 살았다</td></tr>
-</table>
-
-<h3>말해지기 시작한 시간</h3>
-<table>
-<tr><td class="d">1985</td><td class="s">고르바초프 집권</td><td>페레스트로이카(개혁)와 글라스노스트(개방)</td></tr>
-<tr><td class="d">1986 – 91</td><td class="s">『레닌기치』</td><td>고려인 한글 신문 지면에서 민족 정체성과 역사에 관한 이야기가 나오기 시작</td></tr>
-<tr><td class="d">1989</td><td class="s">소련 인구조사</td><td>강제이주된 민족들의 수가 처음으로 비교적 믿을 만하게 집계되었다</td></tr>
-<tr><td class="d">1989</td><td class="s">알마티 고려민족중앙회 창립</td><td>우리 문화 보존과 한국어 교육을 내건 고려인 단체가 생겼다</td></tr>
-<tr><td class="d">1989. 11. 14</td><td class="s">소련 최고소비에트 선언 772-I호</td><td>강제이주된 민족들에 대한 탄압을 불법이자 범죄로 인정. <b>그러나 선언이 이름을 든 민족들 속에 고려인은 없었다</b></td></tr>
-<tr><td class="d">1991. 4. 26</td><td class="s">러시아 「탄압받은 민족의 복권에 관한 법」</td><td>모든 강제이주를 규탄했지만, <b>한인 강제이주 사건은 따로 적시되지 않았다</b></td></tr>
-<tr><td class="d">1991</td><td class="s">『레닌기치』 → 『고려일보』</td><td>신문 이름이 바뀌었다</td></tr>
-<tr><td class="d">1992</td><td class="s">『백서』 출간</td><td>KGB 문서고의 강제이주 문서를 손으로 옮겨 적어 펴냈다</td></tr>
-<tr><td class="d">1993</td><td class="s">러시아 최고회의 「러시아 고려인 복권에 관한 결의」</td><td>복권 대상 60여 개 민족 가운데 첫 번째로 채택. 고려인협회가 러시아 측을 설득했고, 노태우 대통령도 한러 정상회담에서 이 문제를 언급했다. 그러나 약속된 연방 지원 프로그램은 예산 부족으로 시행되지 않았다</td></tr>
-</table>
+<h3>왜 고려인은 재일조선인보다 덜 알려졌을까</h3>
+<div class="reasons">
+<div><b>01</b><h4>냉전이 길을 막았다</h4><p>한국과 소련의 수교는 1990년. 40년 넘게 오가는 것도, 소식을 주고받는 것도 거의 불가능했다. 재일조선인은 1965년 한일 수교 뒤로 사람과 소식이 계속 오갔다.</p></div>
+<div><b>02</b><h4>반공의 시선</h4><p>남한에서 소련은 적국이었고, 소련의 한인은 '공산주의자'로 의심받기 쉬웠다. 알려고 할 정치적 이유가 없었다.</p></div>
+<div><b>03</b><h4>소련 안에서도 침묵</h4><p>1937년 이후 강제이주는 말할 수 없는 일이었다. 고르바초프의 개혁·개방 전까지 고려인 스스로도 자기 역사를 공개적으로 말하지 못했다.</p></div>
+<div><b>04</b><h4>말이 달라졌다</h4><p>강제이주와 소련화를 거치며 대부분 러시아어를 쓰게 되었다. 고려인의 이야기는 러시아어라는 벽에 막혀 한국에 덜 전해졌다.</p></div>
+<div><b>05</b><h4>'일본' 중심의 기억</h4><p>한국의 수난 기억은 일제 식민지배를 축으로 짜여 있다. 고려인을 쫓아낸 것은 일본이 아니라 스탈린이었고, 그래서 익숙한 틀에 잘 들어오지 않았다. 기억되는 것은 '독립운동가의 후손'이라는 일부뿐이다.</p></div>
+<div><b>06</b><h4>늦게 온 사람들</h4><p>고려인이 한국에 본격적으로 들어온 것은 2007년 방문취업제 이후다. 그마저도 공단 주변 고려인마을에 모여 살아 일상에서 마주칠 일이 적다.</p></div>
+</div>
 
 <div class="irony"><b>늦게 불린 이름.</b> 1937년 고려인은 소련에서 처음으로 민족 전체가 강제이주된 사람들이었다. 그러나 1989년의 선언에도, 1991년의 법에도 고려인의 이름은 따로 적히지 않았다. 처음 추방된 사람들의 이름이 가장 늦게 불렸다.</div>
 
-<p class="fsrc">출처 · 『서울신문』 「강제이주 80년 세월 흘러도… '카레이스키' 통한의 삶 계속된다」(2017. 7. 31), 「연해주복귀·피해보상 명시」(1993. 2. 3) · Алексеев, Силаев, «Корейцы в России», Коммерсантъ/Rambler (2017. 10. 28) · J. Otto Pohl, "Cultural, Spatial, and Legal Displacement of the Korean Diaspora in the USSR: 1937–1945," The Review of Korean Studies 21(1) (2018) · 李眞恵, 「ペレストロイカ期におけるコリョ・サラムのアイデンティティ形成: 1986年～1991年の『レーニン・キチ』の分析から」(교토대) · Minority Rights Group, "The Deported Peoples" · 재외동포청 보도자료 (2025. 4. 8) · Декларация Верховного Совета СССР от 14.11.1989 № 772-I · The Moscow Times, "Today in History, Nov. 14" · 『더팩트』 「[외교비사㊸] 민관 협력 빛난 '한인 강제 이주' 결의문 통과」 · Wikipedia, "On the Rehabilitation of Repressed Peoples" · Ким Ен Ун, «История Постановления Верховного Совета РФ "О реабилитации российских корейцев"» · Refworld (IRBC) · 카자흐스탄 고려인과 『고려일보』에 관한 논문 (earticle A365816)</p>
+<p class="fsrc">출처 · 『서울신문』 「강제이주 80년 세월 흘러도… '카레이스키' 통한의 삶 계속된다」(2017. 7. 31), 「연해주복귀·피해보상 명시」(1993. 2. 3) · Алексеев, Силаев, «Корейцы в России», Коммерсантъ/Rambler (2017. 10. 28) · J. Otto Pohl, "Cultural, Spatial, and Legal Displacement of the Korean Diaspora in the USSR: 1937–1945," The Review of Korean Studies 21(1) (2018) · 李眞恵, 「ペレストロイカ期におけるコリョ・サラムのアイデンティティ形成: 1986年～1991年の『レーニン・キチ』の分析から」(교토대) · Minority Rights Group, "The Deported Peoples" · 재외동포청 보도자료 (2025. 4. 8) · Декларация Верховного Совета СССР от 14.11.1989 № 772-I · The Moscow Times, "Today in History, Nov. 14" · 『더팩트』 「[외교비사㊸] 민관 협력 빛난 '한인 강제 이주' 결의문 통과」 · Wikipedia, "On the Rehabilitation of Repressed Peoples" · Ким Ен Ун, «История Постановления Верховного Совета РФ "О реабилитации российских корейцев"» · Refworld (IRBC) · 카자흐스탄 고려인과 『고려일보』에 관한 논문 (earticle A365816) · 『프레시안』 「대통령은 '고려인=독립유공자 후예'라고 했지만…」(방문취업 비자 2007년 발급)</p>
 </div></div>
 
 <script>
