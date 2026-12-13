@@ -1178,11 +1178,14 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <div id="p2fear" class="p2doc" role="dialog" aria-modal="true" aria-labelledby="p2fearTitle"><div class="fin">
 <button class="fclose" type="button">닫기 ✕</button>
 <small>2부 · 3막 근거 자료</small>
-<h2 id="p2fearTitle">왜 그들은 쫓겨나게 되었을까<br>1928 – 1937</h2>
+<h2 id="p2fearTitle">왜 그들은 쫓겨나게 되었을까<br>1921 – 1937</h2>
 <p class="flead">'간첩'이라는 말은 보고서, 신문, 재판, 지시, 비밀 전보로 옮겨 다닐 때마다 더 많은 사람을 덮었다. 연해주의 고려인들은 기차에 오르기 전에 이미 문서 속에서 추방되고 있었다.</p>
 
 <h3>글로 쓰인 공포의 연표</h3>
 <table>
+<tr><td class="d">1921. 6</td><td class="s">자유시 참변</td><td>독립군 부대들의 통수권 다툼에 적군이 개입. 무장해제 과정에서 많은 독립군이 죽거나 포로가 됐다</td></tr>
+<tr><td class="d">1922</td><td class="s">내전 종결 · 고려인 부대 해산</td><td>일본군이 철수하자 소련은 고려인 무장부대를 해산. 함께 싸운 '혁명의 동지'가 외교의 부담이 되었다</td></tr>
+<tr><td class="d">1920년대</td><td class="s">무국적 조선인</td><td>소련 국적이 없는 조선인이 많았다. 국적이 없다는 것은 곧 충성이 확인되지 않았다는 뜻이 되었다</td></tr>
 <tr><td class="d">1928</td><td class="s">아르세니예프 보고서<br>(극동지역 당위원회)</td><td>우수리 지역을 '황색 인종'의 압박을 받는 완충지대로 묘사. 중국인·조선인의 유입 제한과 주민 재배치를 권고</td></tr>
 <tr><td class="d">1928–32</td><td class="s">이주 계획</td><td>무국적 조선인 8만 8천 명을 하바롭스크 북쪽으로 옮기는 계획. 소련에 '완전한 충성'을 입증한 사람만 예외</td></tr>
 <tr><td class="d">1937. 1</td><td class="s">라데크 재판</td><td>극동 군 지휘부의 측근을 일본 간첩으로 지목. 간첩 담론이 극동으로 향하기 시작</td></tr>
@@ -1353,7 +1356,7 @@ function docButton(panelIdx,docId,label){
   d.querySelector('.fclose').onclick=e=>{e.stopPropagation();open(false)};
   ['wheel','keydown','pointerdown','touchstart','touchmove'].forEach(ev=>d.addEventListener(ev,e=>{e.stopPropagation();if(ev==='keydown'&&e.key==='Escape')open(false)}));
 }
-docButton(2,'p2fear','왜 그들은 쫓겨나게 되었을까 · 1928–1937 →');
+docButton(2,'p2fear','왜 그들은 쫓겨나게 되었을까 · 1921–1937 →');
 docButton(0,'p2silence','잊힌 반세기 · 침묵이 깨지기까지 1937–1993 →');
 docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →');
 {const fig=document.getElementById('p2borderVid'),v=fig.querySelector('video');
