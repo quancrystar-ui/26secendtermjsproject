@@ -1135,6 +1135,9 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 .p2doc .paper .sum{font-size:13px;line-height:1.65;margin:0;word-break:keep-all}
 .p2doc .paper .sum mark{background:rgba(184,50,31,.16);color:inherit;font-weight:700}
 .p2doc .paper .note{margin-top:10px;font-size:10.5px;color:var(--mid);border-top:1px dashed #9c937f;padding-top:6px}
+.p2stmt{position:absolute;z-index:7;left:50%;bottom:6%;transform:translateX(-50%);display:none;margin:0;padding:12px 26px;background:rgba(247,245,240,.94);border:2px solid var(--emo);color:var(--emo);font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(18px,2.2vw,32px);line-height:1.35;letter-spacing:-.01em;white-space:nowrap;box-shadow:4px 4px 0 var(--ink)}
+.part2 .p2stmt{display:block}
+@media(max-width:900px){.p2stmt{white-space:normal;width:86%;text-align:center}}
 .p2doc .fbar{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:10px 16px;background:var(--paper);border-bottom:1.5px solid rgba(13,13,13,.18)}
 .p2doc .fclose{font:inherit;font-size:13px;font-weight:700;background:var(--ink);color:var(--paper);border:0;padding:7px 13px;cursor:pointer;z-index:2}
 .p2doc small{display:block;font-size:12px;font-weight:900;letter-spacing:.24em;color:var(--emo);margin-bottom:10px}
@@ -1453,6 +1456,9 @@ window.__p2addPlay(document.querySelector('#p2borderVid video'));
 
 /* 한 화면에서 영상 하나만 소리 나게: 다른 영상이 재생되면 나머지는 멈춤 */
 document.addEventListener('play',e=>{const t=e.target;if(t.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(x=>{if(x!==t&&!x.paused)x.pause()})},true);
+
+/* 2부 4막 하단 문장 */
+{const st=document.createElement('p');st.className='p2stmt';st.textContent='17만2000명의 값싼 노동력이 중앙아시아에 도착했다.';panels[3].appendChild(st);}
 
 const goPanel=i=>{const b=document.querySelector(`#nav button[data-i="${i}"]`);if(b)b.click()};
 const activeIdx=()=>{const W=scroller.clientWidth||1;return Math.round((scroller.scrollWidth-W-scroller.scrollLeft)/W)};
