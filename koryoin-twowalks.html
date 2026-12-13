@@ -1236,7 +1236,7 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <video controls playsinline loop preload="auto"></video>
 <div class="vidph">KBS 「파노라마」 영상 · 발표 현장에서 재생합니다</div>
 </figure>
-<figcaption>KBS 「파노라마」 화면 갈무리. 1916년 하얼빈에서 찍은 사진 속 김인수와, 그의 5대손 바코프 아나톨리(24). "저희는 아무도 한국인처럼 생기지 않았기 때문이죠"</figcaption>
+<figcaption>KBS 「파노라마」</figcaption>
 
 <div class="flip">
 <div><b>1937 · 연해주</b>일본인과 닮았다는 이유로 민족 전체가 '간첩'으로 의심받았다. 얼굴이 적을 가리키는 기호가 되었다.</div>
@@ -1257,7 +1257,7 @@ requestAnimationFrame(()=>requestAnimationFrame(loop));
 <figure class="vid" id="p2villageVid" style="margin-top:30px">
 <video controls playsinline preload="metadata"></video>
 </figure>
-<figcaption>KBS 「다큐멘터리 3일」 '연해주 고려인 마을 72시간' (2009. 8. 22) 화면 갈무리. 고려인 3세 박리나 씨는 한국말을 잘 모른다고 하면서, 생긴 것은 고려 사람이지만 성품은 소련 사람이라고 말한다.</figcaption>
+<figcaption>KBS 「다큐멘터리 3일」 '연해주 고려인 마을 72시간' (2009. 8. 22)</figcaption>
 <div id="p2poemSlot"></div>
 <p class="closing">경계는 핏줄에도, 얼굴에도 있지 않다.<br>경계는 <em>감정</em>과 <em>제도</em>가 긋는다.</p>
 
@@ -1367,7 +1367,7 @@ docButton(5,'p2border','경계는 어디인가 · 고려인은 어디까지? →
    new MutationObserver(()=>{
      if(!/^6막/.test(ht.textContent.trim())||hb.querySelector('figure.hvid'))return;
      const f=document.createElement('figure');f.className='hvid';
-     f.innerHTML='<video controls playsinline loop preload="metadata"></video><figcaption>KBS 「파노라마」 화면 갈무리. 1916년 하얼빈에서 찍은 사진 속 김인수와, 그의 5대손 바코프 아나톨리(24). ▶를 누르면 소리와 함께 재생돼요</figcaption>';
+     f.innerHTML='<video controls playsinline loop preload="metadata"></video><figcaption>KBS 「파노라마」</figcaption>';
      const anchor=hb.querySelector('.nums')||hb.querySelector('.photos')||hb.querySelector('h4');
      anchor?hb.insertBefore(f,anchor):hb.prepend(f);
      window.__p2addPlay(f.querySelector('video'));attach(f.querySelector('video'),()=>{f.querySelector('figcaption').insertAdjacentHTML('afterbegin','<b style="color:#B8321F">이 화면에서는 영상을 불러오지 못했어요. 파일을 내려받아 크롬이나 사파리로 열어 주세요.</b><br>')});
