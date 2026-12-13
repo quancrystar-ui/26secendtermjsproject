@@ -1420,7 +1420,7 @@ window.__p2addPlay(document.querySelector('#p2borderVid video'));
   const el=document.getElementById('p2vid2Data');
   if(el){const b64=el.textContent.trim();try{const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);srcs.push(URL.createObjectURL(new Blob([u],{type:'video/mp4'})))}catch(e){}srcs.push('data:video/mp4;base64,'+b64)}
   let k=0;const next=()=>{if(k<srcs.length){v.src=srcs[k++];v.load()}};v.addEventListener('error',()=>{if(v.getAttribute('src'))next()});next()};
- v.closest('.vwrap').querySelector('.vplay').addEventListener('click',load,true);setTimeout(load,800);}}
+ v.closest('.vwrap').querySelector('.vplay').addEventListener('click',load,true);v.addEventListener('loadeddata',()=>{if(v.paused&&v.currentTime===0)try{v.currentTime=0.8}catch(e){}},{once:true});setTimeout(load,800);}}
 
 /* 한 화면에서 영상 하나만 소리 나게: 다른 영상이 재생되면 나머지는 멈춤 */
 document.addEventListener('play',e=>{const t=e.target;if(t.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(x=>{if(x!==t&&!x.paused)x.pause()})},true);
